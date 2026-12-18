@@ -13,7 +13,7 @@ cargo test --workspace
 gradle --no-daemon assembleDebug
 ```
 
-`./scripts/verify.sh` runs Rust checks and assembles Android when `ANDROID_HOME` is set. CI runs Rust checks, produces a debug APK artifact, then installs and launches it on an Android emulator. Rust checks and Android assembly passed in workflow `50332639217`; its API 35 emulator boot timed out. A lower-resource emulator retry is in progress. The current CI APK is debug-signed and is not a release build. See `PROGRESS.md` for verified status and `DECISIONS.md` for architecture choices.
+`./scripts/verify.sh` runs Rust checks and assembles Android when `ANDROID_HOME` is set. CI runs Rust checks, produces a debug APK artifact, then installs and launches it on an Android emulator. Rust checks and Android assembly passed for current source in workflow `50352078696`; its emulator job is still in progress after several earlier emulator boot timeouts. The current CI APK is debug-signed and is not a release build. See `PROGRESS.md` for verified status and `DECISIONS.md` for architecture choices.
 
 ## Security and status
 
