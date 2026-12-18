@@ -20,7 +20,18 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all
       - run: cargo fmt --all -- --check
-      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Clippy
+        shell: bash
+        run: |
+          set +e
+          cargo clippy --workspace --all-targets -- -D warnings 2>&1 | tee clippy.log
+          result=${PIPESTATUS[0]}
+          if [[ $result -ne 0 ]]; then
+            tail -n 80 clippy.log >> "$GITHUB_STEP_SUMMARY"
+            cause=$(tail -n 40 clippy.log | tr '\n' ' ')
+            echo "::error title=Clippy failure::$cause"
+          fi
+          exit "$result"
       - run: cargo test --workspace
   android:
     name: Universal debug APK

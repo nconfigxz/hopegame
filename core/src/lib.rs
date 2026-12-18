@@ -47,6 +47,7 @@ impl EventJournal {
             OpenOptions::new()
                 .create(true)
                 .write(true)
+                .truncate(false)
                 .open(&path)?
                 .set_len(valid_len as u64)?;
         }

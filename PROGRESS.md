@@ -11,6 +11,6 @@
 - Added a native dark workbench home screen and BYOK provider setup form. Provider base URL/model are preferences; API key is AES-GCM encrypted with a non-exportable Android Keystore key. Connection test calls the configured OpenAI-compatible `/models` endpoint off the UI thread and reports HTTP/TLS/connectivity diagnoses. This is an initial provider setup slice, not the full agent experience. Added Android Keystore ciphertext-at-rest and studio-launch instrumentation tests; these are pending emulator execution.
 
 ## Remaining / unverified
-- Latest robustness changes (black Android 12+ splash icon, instrumented tests, event journal tail truncation recovery) still need CI verification.
+- Latest robustness changes (black Android 12+ splash icon, instrumented tests, event journal tail truncation recovery) are in CI. Rust format passed, but clippy failed on the new recovery logic. I made the file truncation policy explicit and added clippy output to the step summary so the next run exposes any remaining lint exactly. Android assembly passed. Emulator boot is currently still timing out despite the lower API image.
 - No universal native Rust ABI integration, agent/tool loop, model metadata inference, streaming, event-rendering chat, game project/editor/preview/server/export, Linux, browser automation, subagents, skills, MCP, release signing, or full product acceptance suite yet.
 - No release APK or release tag exists. See `SELF_AUDIT.md` for detailed gaps.
