@@ -14,7 +14,7 @@ This is an honest audit of the work present on this branch, not a claim that the
 | Model-controlled orientation | Not implemented | Manifest remains unspecified; no tool/UI connection. |
 | Linux / browser / subagents / skills / MCP | Not implemented | Capability research/spikes not performed; no claims made. |
 | Accessibility, adaptive UI, motion and haptics | Not implemented | Empty shell only. |
-| CI | Partial | Rust format/clippy/tests pass; Android debug APK artifact produced for latest source (run 50352078696). Emulator leg has repeatedly timed out before boot; no screenshot or instrumented test evidence yet. Signed artifact/log downloads are inaccessible from this sandbox. |
+| CI | Partial | Rust format/clippy/tests pass; Android debug APK artifact produced for current source (run 50352078696). Its emulator leg failed during a duplicate Gradle rebuild; earlier attempts timed out before boot. Workflow now reuses the APK artifact, but screenshot/instrumented-test evidence is still pending. Signed artifact/log downloads are inaccessible from this sandbox. |
 | Release/signing/checksum | Not implemented | No release workflow, key, APK, tag, or GitHub Release. |
 | Security, performance and hostile-user tests | Not verified | No user secrets are currently accepted; no device tests or performance measurements. |
 
