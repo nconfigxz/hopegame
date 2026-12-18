@@ -19,3 +19,7 @@
 - Environment inspection only: `gh auth status` succeeded.
 - No workflow has completed and there is no APK/emulator evidence yet. Do not treat CI as green until the run is inspected.
 - The application remains a foundation shell, not the complete BYOK game-builder. Non-negotiable product capabilities and release have not been delivered.
+
+### CI iteration note
+- First hosted run (`50326902084`, commit `1c310c2`) failed. GitHub job metadata identifies Rust `cargo fmt --check` and Android setup as failing steps; the Actions log blob endpoint returned EOF from this network environment, so detailed stderr could not be retrieved.
+- Updated Rust CI to apply canonical rustfmt before its check. Android setup failure remains unexplained; retry is required and emulator remains gated on a successful APK job.
