@@ -37,12 +37,12 @@ jobs:
       - run: SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1); test -n "$SDKMANAGER"; echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
       - run: yes | sdkmanager --licenses >/dev/null
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - run: gradle --no-daemon assembleDebug --stacktrace
+      - run: set -o pipefail; gradle --no-daemon assembleDebug --stacktrace 2>&1 | tee gradle-build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: gradle-diagnostics-${{ github.sha }}
-          path: app/build/reports/**
+          path: gradle-build.log
           if-no-files-found: ignore
           retention-days: 14
       - uses: actions/upload-artifact@v4
