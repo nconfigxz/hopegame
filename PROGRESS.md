@@ -23,3 +23,4 @@
 ### CI iteration note
 - First hosted run (`50326902084`, commit `1c310c2`) failed. GitHub job metadata identifies Rust `cargo fmt --check` and Android setup as failing steps; the Actions log blob endpoint returned EOF from this network environment, so detailed stderr could not be retrieved.
 - Updated Rust CI to apply canonical rustfmt before its check. Android setup failure remains unexplained; retry is required and emulator remains gated on a successful APK job.
+- Second hosted run (`50327154638`) passed all Rust formatting, clippy, and unit tests. Android job again failed at `android-actions/setup-android@v3`; emulator did not run. The hosted log download endpoints are unreachable from this runner (EOF), so detailed action stderr cannot be examined. Next retry removes that action and uses the Android SDK preinstalled on GitHub-hosted Ubuntu, then installs the required SDK platform explicitly.
