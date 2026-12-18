@@ -34,6 +34,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - run: SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1); test -n "$SDKMANAGER"; echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
       - run: yes | sdkmanager --licenses >/dev/null
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle --no-daemon assembleDebug
@@ -56,6 +57,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - run: SDKMANAGER=$(find "$ANDROID_HOME" -type f -name sdkmanager | head -n 1); test -n "$SDKMANAGER"; echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
       - run: yes | sdkmanager --licenses >/dev/null
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - run: gradle --no-daemon assembleDebug
