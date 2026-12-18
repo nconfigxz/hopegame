@@ -81,9 +81,11 @@ jobs:
       - run: gradle --no-daemon assembleDebug
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
+          api-level: 30
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             adb install app/build/outputs/apk/debug/app-debug.apk
             adb shell am start -W -n ai.hopegame/.MainActivity

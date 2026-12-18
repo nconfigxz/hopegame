@@ -8,7 +8,7 @@ This is an honest audit of the work present on this branch, not a claim that the
 | Android app | Unverified | Kotlin black first-frame shell; every Gradle assemble attempt has failed so far. No APK artifact. |
 | Universal four-ABI APK | Not implemented | No Rust Android cross-compilation / cargo-ndk setup; shell APK has no native core. |
 | Pure black launch | Source configured | Theme and Activity use black; no emulator screenshot/recording evidence. |
-| BYOK/model discovery/Keystore | Not implemented | No provider UI, networking, model fetcher, token storage, or usage tracker. |
+| BYOK/model discovery/Keystore | Partial | Provider UI stores URL/model prefs, encrypts API key using Android Keystore AES-GCM, and tests an OpenAI-compatible `/models` endpoint. No multiple providers, model metadata fetch/overrides, streaming, token/cost usage, or agent integration yet; new UI still needs CI/emulator verification. |
 | Exact ordered event UI and ring compaction | Not implemented | Durable core event journal only; no agent loop, context meter, or compaction. |
 | Game preview, local server, file manager, editor/export | Not implemented | No project UI/server or export packaging. |
 | Model-controlled orientation | Not implemented | Manifest remains unspecified; no tool/UI connection. |

@@ -1,6 +1,6 @@
 # Hopegame
 
-Hopegame is an Android-first, BYOK workbench for creating polished HTML games. The repository is at its **foundation milestone**: an Android black-frame shell, a tested platform-independent Rust event journal, and CI build/emulator smoke workflow. The broader product specification is staged in `SPEC.md`; features not implemented must not be represented as available.
+Hopegame is an Android-first, BYOK workbench for creating polished HTML games. The repository is at an early **foundation milestone**: a Kotlin Android shell with a native BYOK provider configuration screen (Keystore-encrypted API key and asynchronous OpenAI-compatible model-endpoint check), plus a tested platform-independent Rust event journal. The broader product specification is staged in `SPEC.md`; features not implemented must not be represented as available.
 
 ## Build and test
 
@@ -13,7 +13,7 @@ cargo test --workspace
 gradle --no-daemon assembleDebug
 ```
 
-`./scripts/verify.sh` runs Rust checks and assembles Android when `ANDROID_HOME` is set. CI runs Rust checks, produces a debug APK artifact, then installs and launches it on an Android emulator. The current CI APK is debug-signed and is not a release build. See `PROGRESS.md` for verified status and `DECISIONS.md` for architecture choices.
+`./scripts/verify.sh` runs Rust checks and assembles Android when `ANDROID_HOME` is set. CI runs Rust checks, produces a debug APK artifact, then installs and launches it on an Android emulator. Rust checks and Android assembly passed in workflow `50332639217`; its API 35 emulator boot timed out. A lower-resource emulator retry is in progress. The current CI APK is debug-signed and is not a release build. See `PROGRESS.md` for verified status and `DECISIONS.md` for architecture choices.
 
 ## Security and status
 
