@@ -1,0 +1,16 @@
+# Rust
+/target/
+
+# Android / Gradle
+.gradle/
+/local.properties
+/.idea/
+/build/
+/app/build/
+*.iml
+
+# Local and signing secrets
+*.jks
+*.keystore
+.env
+.env.*

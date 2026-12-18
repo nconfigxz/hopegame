@@ -1,0 +1,21 @@
+# Progress
+
+## Milestone 0 — repository/environment discovery
+- Confirmed working branch `arena/fd08abfd-hopegame`; clean checkout at the supplied branch.
+- GitHub CLI authentication is available.
+- No Rust, Java, Gradle, Android SDK/NDK, or emulator is installed in this runner.
+- Repository started with only a minimal README.
+
+## Milestone 1 — foundation (implementation submitted; CI pending)
+- Added `SPEC.md` with target architecture, staged milestones, exact check commands, initial performance budgets, and explicit risk fallbacks.
+- Added `DECISIONS.md` with alternatives, choices, rationale, and fallbacks.
+- Added Kotlin black-frame Android shell, Gradle config, and Android manifest/theme.
+- Added a platform-independent Rust append-only newline event journal with sequence/recovery tests.
+- Added GitHub Actions for Rust fmt/clippy/tests, Android debug APK artifact, and emulator install/launch screenshot artifact.
+- Added build instructions and Apache-2.0 license.
+- Changes need to be pushed and CI inspected. This runner cannot execute either the Android build or Rust tests locally.
+
+## Verified evidence
+- Environment inspection only: `gh auth status` succeeded.
+- No workflow has completed and there is no APK/emulator evidence yet. Do not treat CI as green until the run is inspected.
+- The application remains a foundation shell, not the complete BYOK game-builder. Non-negotiable product capabilities and release have not been delivered.
