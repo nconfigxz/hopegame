@@ -31,6 +31,7 @@ class MainActivity : Activity() {
     private val mainHandler = Handler(Looper.getMainLooper())
     private lateinit var root: LinearLayout
     private lateinit var vault: ProviderVault
+    private var providerScreen = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,7 +45,13 @@ class MainActivity : Activity() {
         showHome()
     }
 
+    @Deprecated("Use the toolbar back action; this override also preserves the expected system-back behavior.")
+    override fun onBackPressed() {
+        if (providerScreen) showHome() else super.onBackPressed()
+    }
+
     private fun showHome() {
+        providerScreen = false
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(ink); alpha = 0f }
         val scroll = ScrollView(this).apply { isFillViewport = true; addView(root) }
         setContentView(scroll)
@@ -81,6 +88,7 @@ class MainActivity : Activity() {
     }
 
     private fun showProvider() {
+        providerScreen = true
         root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(ink) }
         val scroll = ScrollView(this).apply { isFillViewport = true; addView(root) }
         setContentView(scroll)
@@ -162,12 +170,14 @@ class MainActivity : Activity() {
     }
 
     private fun validBaseUrl(value: String): Boolean = try {
-        val url = URL(value); url.host.isNotBlank() && (url.protocol == "https" || (url.protocol == "http" && (url.host == "localhost" || url.host == "127.0.0.1")))
+        val url = URL(value)
+        val safeAddress = url.host.isNotBlank() && url.userInfo == null && url.query == null && url.ref == null
+        val loopback = url.host == "localhost" || url.host == "127.0.0.1" || url.host == "[::1]"
+        safeAddress && (url.protocol == "https" || (url.protocol == "http" && loopback))
     } catch (_: Exception) { false }
 
     private fun field(hint: String, title: String, secret: Boolean = false): EditText {
-        val wrap = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        // label remains attached through the EditText's hint for compactness/accessibility.
+        // Labels remain attached through accessible EditText hints for compactness.
         return EditText(this).apply {
             this.hint = title
             setSingleLine(true); textSize = 15f; setTextColor(Color.WHITE); setHintTextColor(muted)

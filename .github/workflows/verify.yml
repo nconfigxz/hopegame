@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          gradle --no-daemon assembleDebug --stacktrace 2>&1 | tee gradle-build.log
+          gradle --no-daemon assembleDebug assembleDebugAndroidTest --stacktrace 2>&1 | tee gradle-build.log
           result=${PIPESTATUS[0]}
           if [[ $result -ne 0 ]]; then
             tail -n 100 gradle-build.log >> "$GITHUB_STEP_SUMMARY"
